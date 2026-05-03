@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lærerforum — Case Study · Kathrine Nordahl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F9F5EE;
+      --sand: #E8DFD0;
+      --terracotta: #C4714A;
+      --rust: #A85535;
+      --olive: #7A8C5C;
+      --forest: #4A5E38;
+      --ink: #2C2420;
+      --muted: #7A6E68;
+      --light: #F4EDE2;
+      --white: #FFFFFF;
+      --green-light: #EBF0E4;
+      --green-mid: #C5D6B0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 245, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 0.5px solid var(--sand);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-back {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--terracotta); }
+
+    /* HERO */
+    .case-hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3rem;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb a {
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .case-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: var(--green-light);
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(34px, 6vw, 58px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .case-hero h1 em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .case-subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-top: 0.5px solid var(--sand);
+      border-bottom: 0.5px solid var(--sand);
+      margin-bottom: 3rem;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* COVER IMAGE AREA */
+    .case-cover {
+      max-width: 860px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+
+    .cover-visual {
+      background: var(--green-light);
+      border-radius: 24px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 0.5px solid var(--green-mid);
+    }
+
+    .cover-mockup {
+      width: 580px;
+      background: white;
+      border-radius: 12px;
+      border: 0.5px solid #dde8d4;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(74,94,56,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .mockup-bar {
+      background: #f8faf6;
+      border-bottom: 0.5px solid #dde8d4;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mockup-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+
+    .mockup-url {
+      font-size: 11px;
+      color: #999;
+      background: #eee;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      height: 200px;
+    }
+
+    .mockup-sidebar {
+      background: #f8faf6;
+      border-right: 0.5px solid #dde8d4;
+      padding: 12px;
+    }
+
+    .mockup-nav-item {
+      font-size: 10px;
+      color: #6b8a5e;
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+      cursor: default;
+    }
+
+    .mockup-nav-item.active {
+      background: #e2eddb;
+      font-weight: 500;
+    }
+
+    .mockup-filter-label {
+      font-size: 9px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 10px 0 5px 8px;
+    }
+
+    .mockup-tag {
+      display: inline-block;
+      font-size: 9px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      margin: 2px;
+      background: #dde8d4;
+      color: #4a5e38;
+    }
+
+    .mockup-main {
+      padding: 12px;
+    }
+
+    .mockup-post {
+      border: 0.5px solid #e8eedf;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+
+    .mockup-post-tags {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .mockup-post-tag {
+      font-size: 8px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #e2eddb;
+      color: #4a5e38;
+    }
+
+    .mockup-post-title {
+      font-size: 10px;
+      font-weight: 500;
+      color: #2c2420;
+      margin-bottom: 3px;
+    }
+
+    .mockup-post-meta {
+      font-size: 8px;
+      color: #aaa;
+    }
+
+    .cover-deco {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--forest);
+      opacity: 0.06;
+    }
+
+    /* CONTENT */
+    .case-content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* SECTION */
+    .cs-section {
+      margin-bottom: 4rem;
+    }
+
+    .cs-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cs-section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--sand);
+    }
+
+    .cs-section h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .cs-section p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      max-width: 680px;
+    }
+
+    .cs-section p strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* CALLOUT */
+    .callout {
+      background: var(--green-light);
+      border-left: 3px solid var(--forest);
+      border-radius: 0 12px 12px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .callout p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--forest);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* PROCESS STEPS */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 2rem 0;
+    }
+
+    .process-step {
+      background: white;
+      border: 0.5px solid var(--sand);
+      border-radius: 16px;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* INSIGHT CARDS */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 2rem 0;
+    }
+
+    .insight-card {
+      background: white;
+      border: 0.5px solid var(--sand);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .insight-card.highlight {
+      background: var(--green-light);
+      border-color: var(--green-mid);
+    }
+
+    .insight-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .insight-card h4 {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .insight-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+      max-width: none;
+    }
+
+    /* TEST RESULTS TABLE */
+    .test-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 13px;
+    }
+
+    .test-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      padding: 8px 12px;
+      border-bottom: 0.5px solid var(--sand);
+    }
+
+    .test-table td {
+      padding: 10px 12px;
+      border-bottom: 0.5px solid var(--sand);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    .test-table tr:last-child td { border-bottom: none; }
+
+    .test-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .badge-ok { background: var(--green-light); color: var(--forest); }
+    .badge-mid { background: #FFF3E0; color: #8a5e2a; }
+
+    /* ITERATION LIST */
+    .iteration-list {
+      list-style: none;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .iteration-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .iter-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green-light);
+      border: 1.5px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .iter-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--forest);
+    }
+
+    /* TOOLS */
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 1.5rem 0;
+    }
+
+    .tool-chip {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+      background: white;
+      border: 0.5px solid var(--sand);
+      padding: 7px 16px;
+      border-radius: 30px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 0.5px;
+      background: var(--sand);
+      margin: 3rem 0;
+    }
+
+    /* REFLECTION */
+    .reflection-box {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 2.5rem 3rem;
+      margin: 2rem 0;
+    }
+
+    .reflection-box h3 {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .reflection-box p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.85;
+      max-width: none;
+      margin-bottom: 0.75rem;
+    }
+
+    .reflection-box p:last-child { margin-bottom: 0; }
+
+    /* NEXT */
+    .next-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 2rem 0;
+      border-top: 0.5px solid var(--sand);
+    }
+
+    .next-bar p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .next-bar a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .next-bar a:hover { text-decoration: underline; }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--terracotta);
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--rust); }
+
+    @media (max-width: 680px) {
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .insight-grid { grid-template-columns: 1fr; }
+      .case-meta { gap: 1rem; }
+      .reflection-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Kathrine Nordahl</a>
+  <a href="index.html" class="nav-back">← Tilbake til porteføljen</a>
+</nav>
+
+<!-- HERO -->
+<div class="case-hero">
+  <div class="breadcrumb">
+    <a href="index.html">Portefølje</a>
+    <span>→</span>
+    <span>Lærerforum.no</span>
+  </div>
+  <div class="case-type">MVP · Produktdesign · EdTech</div>
+  <h1>Lærerforum —<br><em>der lærere finner hverandre</em></h1>
+  <p class="case-subtitle">En strukturert digital møteplass for lærere som vil dele undervisningsopplegg, stille faglige spørsmål og finne inspirasjon — uten støyen fra Facebook.</p>
+
+  <div class="case-meta">
+    <div class="meta-item">
+      <label>Rolle</label>
+      <span>UX Designer, produkteier</span>
+    </div>
+    <div class="meta-item">
+      <label>Verktøy</label>
+      <span>Figma, Figma Make, Tailwind CSS</span>
+    </div>
+    <div class="meta-item">
+      <label>Metode</label>
+      <span>Build–Measure–Learn, usability testing</span>
+    </div>
+    <div class="meta-item">
+      <label>Status</label>
+      <span>Live MVP · lærerforum.no</span>
+    </div>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="case-cover">
+  <div class="cover-visual">
+    <div class="cover-deco" style="width:300px;height:300px;top:-100px;right:-80px;"></div>
+    <div class="cover-deco" style="width:160px;height:160px;bottom:-60px;left:40px;"></div>
+    <div class="cover-mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dots">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+        </div>
+        <div class="mockup-url">lærerforum.no</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-sidebar">
+          <div class="mockup-nav-item active">Forum</div>
+          <div class="mockup-nav-item">Undervisningsopplegg</div>
+          <div class="mockup-nav-item">Min side</div>
+          <div class="mockup-filter-label">Filtrer etter trinn</div>
+          <span class="mockup-tag">Barnetrinn</span>
+          <span class="mockup-tag">Mellomtrinn</span>
+          <span class="mockup-tag">Ungdomsskole</span>
+          <div class="mockup-filter-label">Fag</div>
+          <span class="mockup-tag">Matematikk</span>
+          <span class="mockup-tag">Norsk</span>
+        </div>
+        <div class="mockup-main">
+          <div class="mockup-post">
+            <div class="mockup-post-tags">
+              <span class="mockup-post-tag">5. trinn</span>
+              <span class="mockup-post-tag">Matematikk</span>
+            </div>
+            <div class="mockup-post-title">Involvere foreldre i læringsarbeid — hva har dere prøvd?</div>
+            <div class="mockup-post-meta">Kari Nordmann · 8 svar · 24 likerklikk</div>
+          </div>
+          <div class="mockup-post">
+            <div class="mockup-post-tags">
+              <span class="mockup-post-tag">Ungdomsskole</span>
+              <span class="mockup-post-tag">Elevmotivasjon</span>
+            </div>
+            <div class="mockup-post-title">Hvordan få elevene mer engasjert i matematikk?</div>
+            <div class="mockup-post-meta">Lise Andersen · 12 svar · 41 likerklikk</div>
+          </div>
+          <div class="mockup-post">
+            <div class="mockup-post-tags">
+              <span class="mockup-post-tag">Barnetrinn</span>
+              <span class="mockup-post-tag">Norsk</span>
+            </div>
+            <div class="mockup-post-title">Brøkregning med pizza — undervisningsopplegg</div>
+            <div class="mockup-post-meta">Per Hansen · 5 svar · 19 likerklikk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="case-content">
+
+  <!-- PROBLEM -->
+  <div class="cs-section">
+    <div class="cs-section-label">01 · Problem</div>
+    <h2>Lærere deler på Facebook — men det fungerer dårlig</h2>
+    <p>Mange lærere bruker lukkede Facebook-grupper for å dele undervisningsopplegg og tips. Men Facebook er ikke bygget for dette. Innhold forsvinner i feeden, det er vanskelig å søke opp tidligere ressurser, og strukturen er fraværende.</p>
+
+    <div class="callout">
+      <p>«Det er vanskelig å finne det jeg trenger. Jeg må søke i flere grupper for å finne opplegg til akkurat det faget og trinnet jeg underviser i.»</p>
+    </div>
+
+    <p>Som lektor ved Uranienborg skole hadde jeg kjent dette på kroppen selv. Ideen om Lærerforum vokste frem fra et reelt behov — ikke fra et designrom.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROSESS -->
+  <div class="cs-section">
+    <div class="cs-section-label">02 · Prosess</div>
+    <h2>Fra problemforståelse til live MVP</h2>
+    <p>Jeg fulgte en iterativ tilnærming inspirert av Build–Measure–Learn, og jobbet gjennom fire faser:</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Research</div>
+        <p class="step-desc">Dialog med lærere, identifiserte smertepunkter og behovet for struktur.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Design</div>
+        <p class="step-desc">Bygget et minimalistisk designsystem i Figma med funksjonsbasert fargepalett.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">MVP</div>
+        <p class="step-desc">Lanserte live prototype med Figma Make. Kjøpte domenet lærerforum.no.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Test & iter.</div>
+        <p class="step-desc">Brukertesting med 5 lærere, spørreskjema og iterasjon basert på funn.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- DESIGNSYSTEM -->
+  <div class="cs-section">
+    <div class="cs-section-label">03 · Designsystem</div>
+    <h2>Funksjonsbasert fargepalett og gjenbrukbare komponenter</h2>
+    <p>Jeg utviklet et minimalistisk designsystem for å sikre helhet og gjenkjennelighet på tvers av løsningen. En sentral beslutning var å bruke farger med <strong>semantisk mening</strong>, ikke bare estetikk:</p>
+
+    <div class="insight-grid">
+      <div class="insight-card highlight">
+        <div class="insight-icon">🔵</div>
+        <h4>Blå = Forum og diskusjon</h4>
+        <p>Brukes konsekvent for alt som handler om samtale, spørsmål og svar mellom lærere.</p>
+      </div>
+      <div class="insight-card highlight">
+        <div class="insight-icon">🟢</div>
+        <h4>Grønn = Undervisningsopplegg</h4>
+        <p>Markerer ressurser og opplegg som kan lastes ned og gjenbrukes i klasserommet.</p>
+      </div>
+    </div>
+
+    <p>Jeg utviklet komponenter for knapper, innleggskorter, inputfelt og tagger — og brukte Tailwind CSS sin systembaserte font stack for god lesbarhet og rask ytelse på alle enheter.</p>
+
+    <div class="tools-row">
+      <span class="tool-chip">Figma</span>
+      <span class="tool-chip">Figma Make</span>
+      <span class="tool-chip">Tailwind CSS</span>
+      <span class="tool-chip">WCAG 2.1 AA</span>
+      <span class="tool-chip">Responsivt design</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TESTING -->
+  <div class="cs-section">
+    <div class="cs-section-label">04 · Brukertesting</div>
+    <h2>5 lærere, ett klart funn</h2>
+    <p>Jeg gjennomførte brukertesting med fem lærere fra ulike trinn. De testet prototypen og svarte på et digitalt spørreskjema. Her er et utvalg fra funnene:</p>
+
+    <table class="test-table">
+      <thead>
+        <tr>
+          <th>Trinn</th>
+          <th>Letthet å forstå siden</th>
+          <th>Hva fungerte godt</th>
+          <th>Forbedringsområde</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mellomtrinn 5–7</td>
+          <td><span class="test-badge badge-mid">Sånn passe</span></td>
+          <td>Oversiktlig, enkelt å lagre innhold</td>
+          <td>Tilpasse innhold etter fag og trinn</td>
+        </tr>
+        <tr>
+          <td>Småskolen 1–4</td>
+          <td><span class="test-badge badge-ok">Enkelt</span></td>
+          <td>Enkelt å finne og lagre opplegg</td>
+          <td>Bedre navigasjon mellom forum og opplegg</td>
+        </tr>
+        <tr>
+          <td>Annet</td>
+          <td><span class="test-badge badge-mid">Litt vanskelig</span></td>
+          <td>Diskusjoner og spørsmål</td>
+          <td>Sortering etter tema</td>
+        </tr>
+        <tr>
+          <td>Ungdomsskole 8–10</td>
+          <td><span class="test-badge badge-ok">Enkelt</span></td>
+          <td>Ryddig og oversiktlig</td>
+          <td>Mer illustrasjoner på opplegg</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p>Testingen bekreftet et sentralt behov: lærere savner bedre struktur og mulighet for å finne igjen tidligere tips og ressurser — noe Facebook-grupper ikke gir.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ITERASJON -->
+  <div class="cs-section">
+    <div class="cs-section-label">05 · Iterasjon</div>
+    <h2>Sju endringer etter brukertesting</h2>
+    <p>Basert på funn fra testing og videre dialog med lærere og utviklere, gjorde jeg flere konkrete endringer:</p>
+
+    <ul class="iteration-list">
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Nytt navn:</strong> PedSpire ble til Lærerforum — lettere å huske for norske lærere</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Kursdelen fjernet:</strong> Lærere har ikke tid til kurs i arbeidshverdagen — kjernen ble tydeligere</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Mer visuelle elementer:</strong> Bilder lagt til på innlegg og opplegg for bedre oversikt</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Forbedret navigasjon:</strong> Brukeren føres automatisk til relevante diskusjoner ved filtrering og søk</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Forenklede sider:</strong> Elementer fjernet for å redusere kognitiv belastning</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Hover-effekter:</strong> Lagt til for å gjøre løsningen mer intuitiv og responsiv</span>
+      </li>
+      <li>
+        <div class="iter-dot"></div>
+        <span><strong style="color:var(--ink);">Personvern:</strong> Testversjonen lagrer ingen persondata — innlogging med valgfri informasjon</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REFLEKSJON -->
+  <div class="cs-section">
+    <div class="cs-section-label">06 · Refleksjon</div>
+    <h2>Det viktigste jeg lærte</h2>
+
+    <div class="reflection-box">
+      <h3>Design med utgangspunkt i hverdagen, ikke ideen</h3>
+      <p>Den viktigste læringen var å empatisere med målgruppen og designe med utgangspunkt i deres faktiske behov. I dette tilfellet handlet det om å forstå læreres arbeidshverdag — og at en løsning ikke er god nok selv om den fungerer teknisk. Den må oppleves intuitiv og relevant.</p>
+      <p>Beslutningen om å fjerne kursdelen var særlig tydelig: den bidro til å tydeliggjøre kjernefunksjonen og viste at å prioritere riktig gir mer verdi enn å legge til funksjoner.</p>
+      <p>Jeg erfarte også begrensningene ved AI-generert design. Etter brukertesting valgte jeg å jobbe mer manuelt for å få bedre kontroll over struktur og visuelle valg — noe som ga en mer gjennomtenkt og brukervennlig løsning.</p>
+    </div>
+  </div>
+
+  <!-- NEXT -->
+  <div class="next-bar">
+    <div>
+      <p style="font-weight: 500; color: var(--ink); margin-bottom: 4px;">Prøv MVPen</p>
+      <p>Logg inn med valgfri e-post og passord — alt slettes etter test</p>
+    </div>
+    <a href="https://www.lærerforum.no" target="_blank" class="btn-primary">Besøk lærerforum.no →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

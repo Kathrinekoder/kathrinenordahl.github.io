@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kathrine Nordahl — UX Designer & Pedagog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F9F5EE;
+      --sand: #E8DFD0;
+      --terracotta: #C4714A;
+      --rust: #A85535;
+      --olive: #7A8C5C;
+      --forest: #4A5E38;
+      --ink: #2C2420;
+      --muted: #7A6E68;
+      --light: #F4EDE2;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 245, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 0.5px solid var(--sand);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--ink);
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--terracotta) !important; color: white; }
+
+    /* HERO */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: rgba(196, 113, 74, 0.1);
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--terracotta);
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--rust); transform: translateY(-1px); }
+
+    .btn-secondary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      background: transparent;
+      color: var(--ink);
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: 0.5px solid var(--sand);
+      transition: border-color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: var(--muted); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: white;
+      border: 0.5px solid var(--sand);
+      border-radius: 24px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .hero-card-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sand) 0%, var(--terracotta) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h3 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .hero-card-role {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-chip {
+      font-size: 12px;
+      background: var(--light);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 0.5px solid var(--sand);
+    }
+
+    .skill-chip.accent {
+      background: var(--terracotta);
+      color: white;
+      border-color: var(--terracotta);
+    }
+
+    .hero-float-1 {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: var(--olive);
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .hero-float-2 {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: white;
+      border: 0.5px solid var(--sand);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* SECTION SHARED */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 0.5px;
+      background: var(--sand);
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    /* PROJECTS */
+    #prosjekter { background: transparent; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: white;
+      border: 0.5px solid var(--sand);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(44, 36, 32, 0.08);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+    }
+
+    .card-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumb.featured { height: 220px; }
+
+    .thumb-lf { background: #EBF0E4; }
+    .thumb-art { background: #F5EDE8; }
+    .thumb-coffee { background: #EDE8E1; }
+
+    .thumb-label {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .thumb-lf .thumb-label { color: var(--forest); }
+    .thumb-art .thumb-label { color: var(--rust); }
+    .thumb-coffee .thumb-label { color: #5C4033; }
+
+    .thumb-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-type {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      background: var(--light);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 0.5px solid var(--sand);
+    }
+
+    /* ABOUT */
+    #om {
+      background: white;
+      border-radius: 32px;
+      margin: 0 2rem;
+      padding: 5rem 3rem;
+      max-width: none;
+      border: 0.5px solid var(--sand);
+    }
+
+    .about-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .about-text p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .edu-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edu-card {
+      background: var(--cream);
+      border: 0.5px solid var(--sand);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .edu-icon.green { background: rgba(122, 140, 92, 0.15); }
+    .edu-icon.terracotta { background: rgba(196, 113, 74, 0.12); }
+
+    .edu-card h4 {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .edu-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .skills-list {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .contact-bar {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 3.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-bar h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-bar p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .btn-light {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--terracotta);
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-light:hover { background: var(--rust); }
+
+    .btn-ghost {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: white; }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--sand);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--terracotta); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 4rem 1.5rem 3rem;
+        gap: 3rem;
+      }
+
+      .hero-visual { display: none; }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured { grid-column: span 1; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      #om { margin: 0 1rem; padding: 3rem 1.5rem; }
+
+      .contact-bar {
+        grid-template-columns: 1fr;
+        padding: 2.5rem 2rem;
+      }
+
+      .contact-actions { align-items: flex-start; }
+
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+
+      .skills-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Kathrine Nordahl</a>
+    <ul class="nav-links">
+      <li><a href="#prosjekter">Prosjekter</a></li>
+      <li><a href="#om">Om meg</a></li>
+      <li><a href="#kontakt" class="nav-cta">Ta kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        UX Designer · Lektor · Tjenesteansvarlig · Oslo
+      </div>
+      <h1>Kathrine<br>Nordahl</h1>
+      <p class="hero-subtitle">Der læring møter design</p>
+      <p class="hero-desc">
+        Lektor, digitalpedagog og UX-designer med master i digitalt støttet pedagogikk og Google UX Design Professional Certificate. Jeg er i skjæringspunktet mellom pedagogikk og design — og designer løsninger som faktisk fungerer i folks hverdag.
+      </p>
+      <div class="hero-actions">
+        <a href="#prosjekter" class="btn-primary">Se prosjekter</a>
+        <a href="https://www.kathrinenordahl.com" target="_blank" class="btn-secondary">Kunstnerside →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-float-1">Master · Digitalt støttet pedagogikk</div>
+      <div class="hero-card">
+        <div class="hero-card-avatar">KN</div>
+        <h3>Kathrine Nordahl</h3>
+        <p class="hero-card-role">Lektor · UX Designer · Tjenesteansvarlig · Oslo</p>
+        <div class="hero-skills">
+          <span class="skill-chip accent">UX Design</span>
+          <span class="skill-chip">Pedagogikk</span>
+          <span class="skill-chip">Research</span>
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Prototyping</span>
+          <span class="skill-chip">WCAG</span>
+        </div>
+      </div>
+      <div class="hero-float-2">Gokstad Akademiet · UI/UX</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="prosjekter">
+    <div class="section-header">
+      <span class="section-label">Prosjekter</span>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-desc">Et utvalg prosjekter som viser bredden av arbeidet mitt — fra MVP-produktdesign til case studies og kunstnerisk web.</p>
+
+    <div class="projects-grid">
+
+      <a href="https://www.lærerforum.no" target="_blank" class="project-card featured">
+        <div class="card-thumb featured thumb-lf">
+          <div class="thumb-deco" style="width:200px;height:200px;background:var(--forest);top:-60px;right:-60px;"></div>
+          <div class="thumb-deco" style="width:100px;height:100px;background:var(--olive);bottom:-30px;left:20px;"></div>
+          <span class="thumb-label">Lærerforum.no</span>
+        </div>
+        <div class="card-body">
+          <div class="card-type">MVP · Produktdesign · Live</div>
+          <div class="card-title">Lærerforum.no — digital møteplass for lærere</div>
+          <p class="card-desc">Fra problemforståelse til live MVP. Lærere opplevde Facebook-grupper som uoversiktlige og manglet en strukturert plass å dele undervisningsopplegg. Jeg designet og bygget en plattform med forum, ressursdeling og filtrering etter fag og trinn — testet med fem lærere fra ulike trinn, og iterert basert på funn. Kjøpt domenet og publisert.</p>
+          <div class="card-tags">
+            <span class="tag">Figma Make</span>
+            <span class="tag">Brukerresearch</span>
+            <span class="tag">MVP</span>
+            <span class="tag">Usability testing</span>
+            <span class="tag">Designsystem</span>
+            <span class="tag">WCAG 2.1 AA</span>
+            <span class="tag">Build–Measure–Learn</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="project-card">
+        <div class="card-thumb thumb-coffee">
+          <div class="thumb-deco" style="width:120px;height:120px;background:#5C4033;top:-30px;right:-30px;"></div>
+          <span class="thumb-label">Røst Kaffebar</span>
+        </div>
+        <div class="card-body">
+          <div class="card-type">Case Study · Service Design</div>
+          <div class="card-title">Røst Kaffebar</div>
+          <p class="card-desc">Fra fysisk til digital opplevelse. Journey map, personas og redesignede digitale touchpoints for en lokal kaffebar.</p>
+          <div class="card-tags">
+            <span class="tag">Journey Map</span>
+            <span class="tag">Personas</span>
+            <span class="tag">Service Blueprint</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.kathrinenordahl.com" target="_blank" class="project-card">
+        <div class="card-thumb thumb-art">
+          <div class="thumb-deco" style="width:140px;height:140px;background:var(--rust);bottom:-40px;left:-40px;"></div>
+          <span class="thumb-label">kathrinenordahl.com</span>
+        </div>
+        <div class="card-body">
+          <div class="card-type">Live nettside · Kunstner</div>
+          <div class="card-title">Kunstnerportefølje</div>
+          <p class="card-desc">Designet og bygget egen kunstnerside — visuell identitet, UX og innhold i ett. Live.</p>
+          <div class="card-tags">
+            <span class="tag">Webdesign</span>
+            <span class="tag">Visuell ID</span>
+            <span class="tag">Live ↗</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="om" style="padding: 5rem 2rem; max-width: none;">
+    <div style="max-width: 1100px; margin: 0 auto; background: white; border-radius: 32px; border: 0.5px solid var(--sand); padding: 4rem 3rem;">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <span class="section-label">Om meg</span>
+            <div class="section-line"></div>
+          </div>
+          <h2>Jeg designer med<br><em>pedagogikken</em> i ryggen</h2>
+          <p>Med master i digitalt støttet pedagogikk, Google UX Design Professional Certificate og videreutdanning fra Gokstad Akademiet befinner jeg meg i et sjeldent skjæringspunkt: jeg forstår både brukeren og læringspsykologien bak atferd.</p>
+          <p>Siden 2022 har jeg jobbet som lektor i Oslo kommune — ved Uranienborg skole og Sykehusskolen i Oslo. Fra mai 2025 er jeg tjenesteansvarlig ved Lillomarka botenter, bydel Grorud, Oslo kommune. Bred erfaring fra skole, helse og omsorg gir meg et unikt perspektiv på tjenestedesign for offentlig sektor.</p>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-dot"></div>Figma / FigJam</div>
+            <div class="skill-item"><div class="skill-dot"></div>Brukerintervjuer</div>
+            <div class="skill-item"><div class="skill-dot"></div>Informasjonsarkitektur</div>
+            <div class="skill-item"><div class="skill-dot"></div>Usability testing</div>
+            <div class="skill-item"><div class="skill-dot"></div>Didaktisk design</div>
+            <div class="skill-item"><div class="skill-dot"></div>Accessibility (WCAG)</div>
+            <div class="skill-item"><div class="skill-dot"></div>Journey Mapping</div>
+            <div class="skill-item"><div class="skill-dot"></div>Prototyping</div>
+          </div>
+        </div>
+
+        <div class="edu-cards">
+          <div class="edu-card">
+            <div class="edu-icon green">🎓</div>
+            <div>
+              <h4>Master i digitalt støttet pedagogikk — OsloMet</h4>
+              <p>Lektor 1–7. Dyp forståelse for hvordan mennesker lærer, prosesserer informasjon og endrer atferd i digitale omgivelser.</p>
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon terracotta">✦</div>
+            <div>
+              <h4>Google UX Design Professional Certificate · 2023–2024</h4>
+              <p>Videreutdanning i UI/UX ved Gokstad Akademiet. Solid praksis i designprosess, prototyping og brukersentrert metode.</p>
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon" style="background: rgba(74,94,56,0.1);">🏫</div>
+            <div>
+              <h4>Tjenesteansvarlig — Lillomarka botenter, mai 2025–nå</h4>
+              <p>Oslo kommune, bydel Grorud. Ansvar for tjenesteutvikling og oppfølging i bofellesskap.</p>
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon" style="background: rgba(74,94,56,0.08);">🏫</div>
+            <div>
+              <h4>Lektor og kontaktlærer — Uranienborg skole, 2022–2024</h4>
+              <p>Fast 100 % stilling. Kontaktlærer, tilpasset opplæring, skole-hjem samarbeid og faglig oppfølging.</p>
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon" style="background: rgba(196,113,74,0.08);">🏥</div>
+            <div>
+              <h4>Miljøterapeut — Humana, juni 2024–mai 2025</h4>
+              <p>Omsorg og assistanse i Oslo. Relasjonskompetanse og tverrfaglig samarbeid.</p>
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon" style="background: rgba(44,36,32,0.06);">📍</div>
+            <div>
+              <h4>Oslo · Knordahlart@gmail.com</h4>
+              <p>Åpen for freelance UX-oppdrag og samarbeid. Norsk morsmål, flytende engelsk.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="kontakt">
+    <div class="contact-bar">
+      <div>
+        <h2>La oss ta en kaffe</h2>
+        <p>Tilgjengelig for freelance UX-oppdrag og samarbeid · Oslo · 93 69 41 27</p>
+      </div>
+      <div class="contact-actions">
+        <a href="mailto:Knordahlart@gmail.com" class="btn-light">Knordahlart@gmail.com</a>
+        <a href="https://www.linkedin.com/in/kathrine-nordahl-763912223" target="_blank" class="btn-ghost">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Kathrine Nordahl</p>
+    <a href="https://www.kathrinenordahl.com" target="_blank">kathrinenordahl.com</a>
+  </footer>
+
+</body>
+</html>
